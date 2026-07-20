@@ -34,6 +34,7 @@ class PlayerDetailScreen extends ConsumerStatefulWidget {
 class _PlayerDetailScreenState extends ConsumerState<PlayerDetailScreen> {
   _SprayFilter _filter = _SprayFilter.all;
   GameTypeFilter _gameTypeFilter = GameTypeFilter.all;
+  int? _fiscalYear; // null = 通算
 
   static Color _dotColor(AtBat atBat) {
     final result = atBat.result;
@@ -101,10 +102,13 @@ class _PlayerDetailScreenState extends ConsumerState<PlayerDetailScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('読み込みに失敗しました: $e')),
         data: (allAtBats) {
-          // 公式/練習で絞り込み
+          // 年度 → 公式/練習 の順で絞り込み
           final games = ref.watch(gamesProvider).value ?? [];
-          final atBats =
-              filterAtBatsByGameType(allAtBats, games, _gameTypeFilter);
+          final atBats = filterAtBatsByGameType(
+            filterAtBatsByFiscalYear(allAtBats, games, _fiscalYear),
+            games,
+            _gameTypeFilter,
+          );
           final stats = BattingStats.fromAtBats(atBats);
 
           final filtered = atBats.where((atBat) {
@@ -119,7 +123,19 @@ class _PlayerDetailScreenState extends ConsumerState<PlayerDetailScreen> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // 公式/練習の絞り込み
+              // 年度・公式/練習の絞り込み
+              Row(
+                children: [
+                  Text('表示期間',
+                      style: Theme.of(context).textTheme.bodyMedium),
+                  const SizedBox(width: 12),
+                  FiscalYearSelector(
+                    value: _fiscalYear,
+                    years: fiscalYearsOf(games),
+                    onChanged: (year) => setState(() => _fiscalYear = year),
+                  ),
+                ],
+              ),
               GameTypeFilterSelector(
                 value: _gameTypeFilter,
                 onChanged: (filter) =>

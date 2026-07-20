@@ -19,6 +19,7 @@ class _TeamStatsScreenState extends ConsumerState<TeamStatsScreen> {
   int _sortColumnIndex = 4; // 初期表示は打率順
   bool _sortAscending = false;
   GameTypeFilter _typeFilter = GameTypeFilter.all;
+  int? _fiscalYear; // null = 通算
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +31,12 @@ class _TeamStatsScreenState extends ConsumerState<TeamStatsScreen> {
       return const Center(child: Text('選手を登録すると成績が表示されます'));
     }
 
-    // 公式/練習で絞り込み
-    final atBats = filterAtBatsByGameType(allAtBats, games, _typeFilter);
+    // 年度 → 公式/練習 の順で絞り込み
+    final atBats = filterAtBatsByGameType(
+      filterAtBatsByFiscalYear(allAtBats, games, _fiscalYear),
+      games,
+      _typeFilter,
+    );
 
     // 選手ごとに集計
     final rows = <(Player, BattingStats)>[
@@ -78,10 +83,27 @@ class _TeamStatsScreenState extends ConsumerState<TeamStatsScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: GameTypeFilterSelector(
-            value: _typeFilter,
-            onChanged: (filter) => setState(() => _typeFilter = filter),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Text('表示期間',
+                      style: Theme.of(context).textTheme.bodyMedium),
+                  const SizedBox(width: 12),
+                  FiscalYearSelector(
+                    value: _fiscalYear,
+                    years: fiscalYearsOf(games),
+                    onChanged: (year) => setState(() => _fiscalYear = year),
+                  ),
+                ],
+              ),
+              GameTypeFilterSelector(
+                value: _typeFilter,
+                onChanged: (filter) => setState(() => _typeFilter = filter),
+              ),
+            ],
           ),
         ),
         Expanded(
