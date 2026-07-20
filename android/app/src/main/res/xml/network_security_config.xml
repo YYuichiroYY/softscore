@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  debug-overrides はデバッグビルドにのみ適用される。
+  Norton 等のウイルス対策ソフトが SSL/TLS を検査している開発環境でも、
+  エミュレータに検査用ルート証明書(ユーザー証明書)を入れれば通信できるようにする。
+  リリースビルドには影響しない。
+-->
+<network-security-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

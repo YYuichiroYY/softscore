@@ -1,0 +1,10 @@
+# ランチャーアイコン生成設定
+# 元画像を assets/icon/icon_source.png に置いて以下を実行:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon_source.png"
+  # アダプティブアイコンも元画像をそのまま使用(余白なし)
+  adaptive_icon_background: "#1C4E9C"
+  adaptive_icon_foreground: "assets/icon/icon_source.png"

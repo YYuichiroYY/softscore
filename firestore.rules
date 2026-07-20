@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Firestore セキュリティルール
+// Firebase コンソール → Firestore Database → ルール に貼り付けてください。
+//
+// 方針:
+// - ログイン済みユーザーのみアクセス可
+// - users/{uid} は本人のみ読み書き可
+// - teams/{teamId} 以下は memberUids に含まれるユーザーのみ読み書き可
+//   (MVP の共有アカウント方式でも、将来の個別アカウント + 共有コード方式でも
+//    memberUids に uid を追加するだけで対応できる)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /teams/{teamId} {
+      // チーム作成: 作成者自身が memberUids に含まれていること
+      allow create: if request.auth != null
+        && request.auth.uid in request.resource.data.memberUids;
+      // 読み書き: メンバーのみ
+      allow read, update, delete: if request.auth != null
+        && request.auth.uid in resource.data.memberUids;
+
+      // チーム配下(選手・試合・打席記録)はメンバーのみ
+      match /{document=**} {
+        allow read, write: if request.auth != null
+          && request.auth.uid in
+             get(/databases/$(database)/documents/teams/$(teamId)).data.memberUids;
+      }
+    }
+  }
+}

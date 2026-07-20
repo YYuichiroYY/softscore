@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "650085554651",
+    "project_id": "softball-stats-mgkqvx",
+    "storage_bucket": "softball-stats-mgkqvx.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:650085554651:android:836e2051570ab5f528affe",
+        "android_client_info": {
+          "package_name": "com.example.softball_stats"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDd5PDC1hfALOUYi9iadzb2Ojvj0z_HPrc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

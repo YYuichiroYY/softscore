@@ -1,0 +1,24 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "softball-stats-mgkqvx",
+          "appId": "1:650085554651:android:836e2051570ab5f528affe",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "softball-stats-mgkqvx",
+          "configurations": {
+            "android": "1:650085554651:android:836e2051570ab5f528affe"
+          }
+        }
+      }
+    }
+  }
+}
